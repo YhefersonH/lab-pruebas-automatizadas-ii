@@ -1,0 +1,23 @@
+Verificación StockPascual — http://localhost:3080 — 28/11/2026, 12:11:55 a. m.
+
+Caso    Resultado Descripción                                                    | Esperado -> Obtenido
+------------------------------------------------------------------------------------------------------------------------------------------------------
+TC-01   PASS      Login admin exitoso                                            | Devuelve token -> Token recibido
+TC-02   PASS      Operador NO puede crear producto                               | HTTP 403 -> HTTP 403
+TC-03   PASS      Operador NO puede eliminar producto                            | HTTP 403 -> HTTP 403
+TC-04   PASS      Sin sesión no se accede a productos                            | HTTP 401 -> HTTP 401
+TC-05   FAIL      OUT de 10 con stock 3 no deja stock negativo                   | Rechazo (HTTP 400) o stock >= 0 -> HTTP 201, stock queda en -7
+TC-06   FAIL      ADJUST a 5 con stock 8 deja el stock en 5                      | Stock = 5 -> Stock = 13
+TC-07   PASS      IN de 5 suma al stock (22 + 5)                                 | Stock = 27 -> Stock = 27
+TC-08   FAIL      Valor inventario del dashboard = Σ stock × precio              | 2815700 -> 2815.7
+TC-09   FAIL      CSV incluye todos los productos                                | 5 filas de datos -> 3 filas de datos
+TC-10   FAIL      No permite SKU duplicado (CAB-USB-01)                          | HTTP 400 -> HTTP 201
+TC-11   FAIL      No permite precio -5000 ni stock inicial -3                    | HTTP 400 -> HTTP 201
+TC-12   FAIL      Búsqueda sin distinguir mayúsculas (Mouse / mouse / MOUSE)     | Los 3 devuelven 1 resultado -> Mouse=1, mouse=0, MOUSE=0
+TC-13   FAIL      Al eliminar un producto no quedan movimientos huérfanos        | 0 movimientos huérfanos -> 1 movimiento(s) con '(producto eliminado)'
+TC-14   FAIL      No permite crear producto sin SKU ni precio                    | HTTP 400 -> HTTP 201
+TC-15   FAIL      ADJUST permite fijar el stock en 0 (conteo físico = 0)         | HTTP 201 y stock = 0 -> HTTP 400
+TC-16   PASS      Producto con stock = mínimo aparece en alertas                 | Aparece en alertas -> Aparece
+TC-17   PASS      Rechaza producto con nombre vacío                              | HTTP 400 -> HTTP 400
+
+Total: 17 casos | PASS: 7 | FAIL (defectos detectados): 10
